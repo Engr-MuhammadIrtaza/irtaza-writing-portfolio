@@ -1,328 +1,1537 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Engr. Muhammad Irtaza — Writing Portfolio</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  body {
-    min-height: 100vh;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    background: #10151c;
-    background-attachment: fixed;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 60px 20px;
-    position: relative;
-    overflow-x: hidden;
-  }
+    <meta charset="UTF-8">
 
-  /* blueprint grid background */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(148,163,184,0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148,163,184,0.07) 1px, transparent 1px),
-      radial-gradient(circle at 15% 10%, rgba(180,140,60,0.10) 0%, transparent 45%),
-      radial-gradient(circle at 85% 85%, rgba(90,110,130,0.15) 0%, transparent 45%);
-    background-size: 42px 42px, 42px 42px, auto, auto;
-    z-index: 0;
-  }
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-  .header {
-    text-align: center;
-    margin-bottom: 45px;
-    z-index: 1;
-  }
+    <meta name="description"
+          content="The official writing portfolio of Muhammad Irtaza, exploring engineering, technology, society and human experiences.">
 
-  .header h1 {
-    font-size: 2.3rem;
-    color: #e5e9f0;
-    letter-spacing: 0.5px;
-    text-shadow: 0 2px 15px rgba(180,140,60,0.25);
-  }
+    <meta name="theme-color" content="#0d1015">
 
-  .header p {
-    margin-top: 10px;
-    color: #c08a3e;
-    font-size: 1rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
+    <title>Muhammad Irtaza | Writing Portfolio</title>
 
-  .container {
-    width: 100%;
-    max-width: 800px;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    z-index: 1;
-  }
+    <style>
 
-  .card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 10px;
-    padding: 24px 28px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
+        /* ==============================
+           GLOBAL SETTINGS
+        ============================== */
 
-  .card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(192, 138, 62, 0.5);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  }
+        :root {
+            --background: #0d1015;
+            --surface: #15191f;
+            --gold: #d4af77;
+            --gold-light: #f0d5a5;
+            --white: #f5f0e8;
+            --muted: #9ca3af;
+            --border: rgba(212, 175, 119, 0.17);
+        }
 
-  .card-info {
-    flex: 1;
-    min-width: 220px;
-  }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  .card-number {
-    display: inline-block;
-    background: rgba(192, 138, 62, 0.18);
-    color: #d9a45f;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 4px;
-    margin-bottom: 10px;
-    letter-spacing: 0.5px;
-  }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
 
-  .card-title {
-    color: #e5e9f0;
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    line-height: 1.35;
-  }
+        body {
+            background: var(--background);
+            color: var(--white);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
 
-  .card-meta {
-    color: #8b95a5;
-    font-size: 0.85rem;
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(
+                    ellipse at 10% 10%,
+                    rgba(212,175,119,0.07),
+                    transparent 45%
+                ),
+                radial-gradient(
+                    ellipse at 90% 80%,
+                    rgba(90,110,150,0.08),
+                    transparent 45%
+                );
+            pointer-events: none;
+            z-index: -1;
+        }
 
-  .card-meta span {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
+        ::selection {
+            background: var(--gold);
+            color: var(--background);
+        }
 
-  .read-btn {
-    text-decoration: none;
-    background: linear-gradient(135deg, #4a5568, #2d3748);
-    border: 1px solid rgba(192, 138, 62, 0.4);
-    color: #e5e9f0;
-    font-weight: 600;
-    font-size: 0.9rem;
-    padding: 10px 20px;
-    border-radius: 6px;
-    white-space: nowrap;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-  .read-btn:hover {
-    transform: scale(1.03);
-    border-color: rgba(192, 138, 62, 0.8);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-  }
+        a:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 6px;
+        }
 
-  .section-title {
-    color: #e5e9f0;
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin: 10px 0 4px 4px;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-left: 3px solid #c08a3e;
-    padding-left: 12px;
-  }
+        /* ==============================
+           NAVIGATION BAR
+        ============================== */
 
-  .section-sub {
-    color: #8b95a5;
-    font-size: 0.85rem;
-    margin: 0 0 4px 4px;
-    z-index: 1;
-  }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13,16,21,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
 
-  .card-number.medium {
-    background: rgba(148, 163, 184, 0.18);
-    color: #b8c2d0;
-  }
+        .nav-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
 
-  .footer {
-    margin-top: 50px;
-    color: #5a6472;
-    font-size: 0.85rem;
-    text-align: center;
-    z-index: 1;
-  }
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 1.65rem;
+            font-weight: bold;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
 
-  @media (max-width: 480px) {
-    .card { flex-direction: column; align-items: flex-start; }
-    .read-btn { align-self: stretch; text-align: center; }
-  }
-</style>
+        .logo span {
+            color: var(--white);
+            font-size: 0.65rem;
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: 2px;
+            margin-left: 10px;
+            font-weight: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ==============================
+           HERO SECTION
+        ============================== */
+
+        .hero {
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+            padding: 105px 25px 65px;
+            animation: fadeUp 0.9s ease both;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(2.7rem, 7vw, 5.2rem);
+            line-height: 1.15;
+            font-weight: normal;
+            letter-spacing: -2px;
+            color: var(--white);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-tagline {
+            font-family: Georgia, serif;
+            font-size: clamp(1.4rem, 3vw, 2.1rem);
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 18px;
+        }
+
+        .hero-description {
+            max-width: 630px;
+            margin: 25px auto;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .primary-btn {
+            background: var(--gold);
+            color: #101318;
+            padding: 13px 27px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .primary-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212,175,119,0.2);
+        }
+
+        .secondary-btn {
+            border: 1px solid var(--border);
+            color: var(--gold);
+            padding: 13px 27px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--gold);
+            background: rgba(212,175,119,0.08);
+            transform: translateY(-3px);
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 1px;
+            background: var(--gold);
+            margin: 45px auto 0;
+        }
+
+        /* ==============================
+           PUBLICATION STATISTICS
+        ============================== */
+
+        .stats {
+            max-width: 850px;
+            margin: 0 auto 75px;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .stat-number {
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: 2.7rem;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* ==============================
+           MAIN CONTAINER
+        ============================== */
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 30px;
+        }
+
+        /* ==============================
+           FEATURED ARTICLE
+        ============================== */
+
+        .featured {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    115deg,
+                    rgba(212,175,119,0.10),
+                    rgba(255,255,255,0.015)
+                ),
+                var(--surface);
+            border: 1px solid rgba(212,175,119,0.35);
+            border-radius: 12px;
+            padding: 50px;
+            margin-bottom: 85px;
+            transition: all 0.4s ease;
+        }
+
+        .featured:hover {
+            border-color: var(--gold);
+            box-shadow: 0 15px 60px rgba(212,175,119,0.07);
+        }
+
+        .featured::after {
+            content: "06";
+            position: absolute;
+            right: 20px;
+            bottom: -80px;
+            font-family: Georgia, serif;
+            font-size: 21rem;
+            color: rgba(212,175,119,0.045);
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+        }
+
+        .featured-label {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .featured h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.25;
+            margin-bottom: 15px;
+        }
+
+        .featured-author {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .featured-meta {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+
+        .featured .primary-btn {
+            display: inline-block;
+        }
+
+        /* ==============================
+           SECTION HEADINGS
+        ============================== */
+
+        .section {
+            margin-bottom: 85px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-kicker {
+            color: var(--gold);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: Georgia, serif;
+            font-size: clamp(1.7rem, 4vw, 2.5rem);
+            font-weight: normal;
+            line-height: 1.3;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .section-count {
+            color: var(--gold);
+            font-size: 0.75rem;
+            white-space: nowrap;
+            letter-spacing: 1px;
+        }
+
+        /* ==============================
+           ARTICLE CARDS
+        ============================== */
+
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 245px;
+            padding: 30px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.025),
+                    transparent
+                ),
+                var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            overflow: hidden;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--gold);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212,175,119,0.5);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-number {
+            color: var(--gold);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card-category {
+            color: var(--muted);
+            font-size: 0.7rem;
+        }
+
+        .card-title {
+            font-family: Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: normal;
+            color: var(--white);
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+
+        .card-meta {
+            color: var(--muted);
+            font-size: 0.78rem;
+            margin-bottom: 22px;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding-top: 17px;
+        }
+
+        .read-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gold);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .read-btn span {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .read-btn:hover {
+            color: var(--gold-light);
+        }
+
+        .read-btn:hover span {
+            transform: translate(4px, -4px);
+        }
+
+        /* ==============================
+           MEDIUM ESSAY CARDS
+        ============================== */
+
+        .medium-card {
+            border-color: rgba(148,163,184,0.16);
+        }
+
+        .medium-card .card-number {
+            color: #b4bdc9;
+        }
+
+        /* ==============================
+           CLOSING QUOTE
+        ============================== */
+
+        .closing-quote {
+            max-width: 800px;
+            margin: 20px auto 75px;
+            text-align: center;
+            padding: 45px 25px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quote-symbol {
+            font-family: Georgia, serif;
+            font-size: 4.5rem;
+            line-height: 1;
+            color: var(--gold);
+        }
+
+        .closing-quote p {
+            font-family: Georgia, serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-style: italic;
+            line-height: 1.7;
+            color: var(--white);
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: rgba(0,0,0,0.13);
+            padding: 50px 25px 30px;
+            text-align: center;
+        }
+
+        .footer-name {
+            font-family: Georgia, serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .footer-description {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .social-links a {
+            font-size: 0.85rem;
+            color: var(--gold);
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            color: #828995;
+            font-size: 0.75rem;
+            margin-top: 30px;
+        }
+
+        /* ==============================
+           ANIMATIONS
+        ============================== */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 768px) {
+
+            .nav-container {
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                gap: 17px;
+            }
+
+            .logo span {
+                display: none;
+            }
+
+            .hero {
+                padding: 75px 20px 50px;
+            }
+
+            .article-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .featured {
+                padding: 35px 25px;
+                margin-bottom: 60px;
+            }
+
+            .card {
+                min-height: 220px;
+                padding: 25px;
+            }
+
+            .section {
+                margin-bottom: 60px;
+            }
+
+            .stats {
+                margin-bottom: 55px;
+                gap: 10px;
+                padding: 0 20px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.6rem;
+                letter-spacing: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 0.72rem;
+            }
+
+            .eyebrow {
+                font-size: 0.6rem;
+                letter-spacing: 2px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .featured::after {
+                font-size: 14rem;
+                bottom: -50px;
+            }
+
+            .hero-buttons a {
+                width: 100%;
+            }
+
+            .card-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-  <div class="header">
-    <h1>Engr. Muhammad Irtaza</h1>
-    <p>Writing Portfolio</p>
-  </div>
+    <!-- ==============================
+         NAVIGATION
+    =============================== -->
 
-  <div class="container">
+    <nav>
 
-    <div class="section-title">📰 The News International / The News Pakistan</div>
+        <div class="nav-container">
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number">Article 01</span>
-        <div class="card-title">Admission Season: The Rise of Applied Technology and Digital Innovation</div>
-        <div class="card-meta">
-          <span>📅 18 July 2025</span>
-          <span>📰 The News International</span>
+            <a href="#home" class="logo">
+                MI<span> / PORTFOLIO</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="#home">Home</a>
+
+                <a href="#articles">Articles</a>
+
+                <a href="#essays">Essays</a>
+
+                <a href="#connect">Connect</a>
+
+            </div>
+
         </div>
-      </div>
-      <a class="read-btn" href="https://www.thenews.com.pk/magazine/us/1328744-admission-season-the-rise-of-applied-technology-and-digital-innovation?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number">Article 02</span>
-        <div class="card-title">Breaking Barriers: The Rise of Women in Engineering Fields</div>
-        <div class="card-meta">
-          <span>📅 19 September 2025</span>
-          <span>📰 The News International</span>
+    </nav>
+
+
+    <!-- ==============================
+         AUTHOR INTRODUCTION
+    =============================== -->
+
+    <header class="hero" id="home">
+
+        <div class="eyebrow">
+            Engineering · Writing · Perspectives
         </div>
-      </div>
-      <a class="read-btn" href="https://www.thenews.com.pk/magazine/us/1344018-breaking-barriers-the-rise-of-women-in-engineering-fields?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number">Article 03</span>
-        <div class="card-title">Self-Love in the Digital Age</div>
-        <div class="card-meta">
-          <span>📅 10 April 2026</span>
-          <span>📰 The News Pakistan</span>
+        <h1>
+            Engr. Muhammad <span>Irtaza</span>
+        </h1>
+
+        <div class="hero-tagline">
+            Beyond the Equations.
         </div>
-      </div>
-      <a class="read-btn" href="https://www.thenews.pk/magazine/us/1408870-self-love-in-the-digital-age?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number">Article 04</span>
-        <div class="card-title">The Hidden Struggles of Student Life</div>
-        <div class="card-meta">
-          <span>📅 21 August 2026</span>
-          <span>📰 The News Pakistan</span>
+        <p class="hero-description">
+
+            Exploring the intersection of engineering,
+            technology, society and human emotions.
+            A collection of perspectives, reflections
+            and stories that extend beyond the boundaries
+            of the classroom.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#articles" class="primary-btn">
+                Explore My Writing ↘
+            </a>
+
+            <a href="https://medium.com/@Muhammad_Irtaza"
+               class="secondary-btn"
+               target="_blank"
+               rel="noopener noreferrer">
+                Follow on Medium ↗
+            </a>
+
         </div>
-      </div>
-      <a class="read-btn" href="https://www.thenews.pk/magazine/us/1432830-the-hidden-struggles-of-student-life?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number">Article 05</span>
-        <div class="card-title">The New Academic Race in Pakistan: Engineering, AI and the Future of Work</div>
-        <div class="card-meta">
-          <span>📅 28 August 2026</span>
-          <span>📰 The News Pakistan</span>
+        <div class="gold-line"></div>
+
+    </header>
+
+
+    <!-- ==============================
+         STATISTICS
+    =============================== -->
+
+    <section class="stats" aria-label="Publication statistics">
+
+        <div class="stat-box">
+
+            <div class="stat-number">11</div>
+
+            <div class="stat-label">
+                Publications
+            </div>
+
         </div>
-      </div>
-      <a class="read-btn" href="https://www.thenews.pk/magazine/us/1434131-the-new-academic-race-in-pakistan-engineering-ai-and-the-future-of-work?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-    <div class="section-title">✍️ Medium — Personal Essays</div>
-    <div class="section-sub">Reflective writing on emotion, resilience, and everyday life</div>
+        <div class="stat-box">
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number medium">Essay 01</span>
-        <div class="card-title">Driving Change: The Environmental Impact of Electric Buses on Islamabad's Urban Landscape</div>
-        <div class="card-meta">
-          <span>📅 12 May 2025</span>
-          <span>✍️ Medium</span>
+            <div class="stat-number">02</div>
+
+            <div class="stat-label">
+                Platforms
+            </div>
+
         </div>
-      </div>
-      <a class="read-btn" href="https://medium.com/%40Muhammad_Irtaza?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number medium">Essay 02</span>
-        <div class="card-title">A Simple Two-Step Framework to Overcome Worry and Cultivate Emotional Resilience</div>
-        <div class="card-meta">
-          <span>📅 15 May 2025</span>
-          <span>✍️ Medium</span>
+        <div class="stat-box">
+
+            <div class="stat-number">06</div>
+
+            <div class="stat-label">
+                Newspaper Articles
+            </div>
+
         </div>
-      </div>
-      <a class="read-btn" href="https://medium.com/%40Muhammad_Irtaza?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number medium">Essay 03</span>
-        <div class="card-title">Why Being "Needed" Is a Compliment: Embracing Requests for Help with Grace</div>
-        <div class="card-meta">
-          <span>📅 20 May 2025</span>
-          <span>✍️ Medium</span>
+    </section>
+
+
+    <main class="container">
+
+
+        <!-- ==============================
+             FEATURED ARTICLE
+        =============================== -->
+
+        <article class="featured" id="featured">
+
+            <div class="featured-content">
+
+                <div class="featured-label">
+                    ✦ Latest Publication
+                </div>
+
+                <h2>
+                    The cold that remembers us
+                </h2>
+
+                <div class="featured-author">
+                    By Muhammad Irtaza
+                </div>
+
+                <div class="featured-meta">
+                    30 October 2026
+                    &nbsp;·&nbsp;
+                    The News Pakistan
+                </div>
+
+                <a class="primary-btn"
+                   href="https://www.thenews.pk/magazine/us/1445572-the-cold-that-remembers-us"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Read the Story ↗
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- ==============================
+             NEWSPAPER PUBLICATIONS
+        =============================== -->
+
+        <section class="section" id="articles">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <div class="section-kicker">
+                        01 / Published Writing
+                    </div>
+
+                    <h2 class="section-title">
+                        The News International
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Articles published in The News International
+                        / The News Pakistan
+                    </p>
+
+                </div>
+
+                <div class="section-count">
+                    06 PUBLICATIONS
+                </div>
+
+            </div>
+
+
+            <div class="article-grid">
+
+
+                <!-- ARTICLE 06 -->
+
+                <article class="card">
+
+                    <div class="card-top">
+                        <span class="card-number">
+                            Article 06
+                        </span>
+
+                        <span class="card-category">
+                            Reflections
+                        </span>
+                    </div>
+
+                    <h3 class="card-title">
+                        The cold that remembers us
+                    </h3>
+
+                    <div class="card-meta">
+                        30 October 2026 · The News Pakistan
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://www.thenews.pk/magazine/us/1445572-the-cold-that-remembers-us"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Read Article <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ARTICLE 05 -->
+
+                <article class="card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Article 05
+                        </span>
+
+                        <span class="card-category">
+                            Technology &amp; AI
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+
+                        The New Academic Race in Pakistan:
+                        Engineering, AI and the Future of Work
+
+                    </h3>
+
+                    <div class="card-meta">
+                        28 August 2026 · The News Pakistan
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://www.thenews.pk/magazine/us/1434131-the-new-academic-race-in-pakistan-engineering-ai-and-the-future-of-work"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Read Article <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ARTICLE 04 -->
+
+                <article class="card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Article 04
+                        </span>
+
+                        <span class="card-category">
+                            Student Life
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+                        The Hidden Struggles of Student Life
+                    </h3>
+
+                    <div class="card-meta">
+                        21 August 2026 · The News Pakistan
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://www.thenews.pk/magazine/us/1432830-the-hidden-struggles-of-student-life"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Read Article <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ARTICLE 03 -->
+
+                <article class="card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Article 03
+                        </span>
+
+                        <span class="card-category">
+                            Personal Growth
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+                        Self-Love in the Digital Age
+                    </h3>
+
+                    <div class="card-meta">
+                        10 April 2026 · The News Pakistan
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://www.thenews.pk/magazine/us/1408870-self-love-in-the-digital-age"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Read Article <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ARTICLE 02 -->
+
+                <article class="card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Article 02
+                        </span>
+
+                        <span class="card-category">
+                            Engineering &amp; Society
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+
+                        Breaking Barriers: The Rise of
+                        Women in Engineering Fields
+
+                    </h3>
+
+                    <div class="card-meta">
+                        19 September 2025 · The News International
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://www.thenews.com.pk/magazine/us/1344018-breaking-barriers-the-rise-of-women-in-engineering-fields"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Read Article <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ARTICLE 01 -->
+
+                <article class="card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Article 01
+                        </span>
+
+                        <span class="card-category">
+                            Education &amp; Innovation
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+
+                        Admission Season: The Rise of Applied
+                        Technology and Digital Innovation
+
+                    </h3>
+
+                    <div class="card-meta">
+                        18 July 2025 · The News International
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://www.thenews.com.pk/magazine/us/1328744-admission-season-the-rise-of-applied-technology-and-digital-innovation"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Read Article <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             MEDIUM PERSONAL ESSAYS
+        =============================== -->
+
+        <section class="section" id="essays">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <div class="section-kicker">
+                        02 / Independent Writing
+                    </div>
+
+                    <h2 class="section-title">
+                        Medium — Personal Essays
+                    </h2>
+
+                    <p class="section-subtitle">
+
+                        Reflective writing on emotion, resilience,
+                        technology and everyday life.
+
+                    </p>
+
+                </div>
+
+                <div class="section-count">
+                    05 PUBLICATIONS
+                </div>
+
+            </div>
+
+
+            <div class="article-grid">
+
+
+                <!-- ESSAY 05 -->
+
+                <article class="card medium-card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Essay 05
+                        </span>
+
+                        <span class="card-category">
+                            Relationships
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+
+                        The Ghosts We Become:
+                        When Friendships Fade into Silence
+
+                    </h3>
+
+                    <div class="card-meta">
+                        1 April 2026 · Medium
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://medium.com/@Muhammad_Irtaza/the-ghosts-we-become-when-friendships-fade-into-silence-eb41e3f0d162"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Read Essay <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ESSAY 04 -->
+
+                <article class="card medium-card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Essay 04
+                        </span>
+
+                        <span class="card-category">
+                            Reflections
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+
+                        They Say It Will Be Easy to Fall
+                        If You Wear Comfy Shoes
+
+                    </h3>
+
+                    <div class="card-meta">
+                        15 July 2025 · Medium
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://medium.com/@Muhammad_Irtaza"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View on Medium Profile <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ESSAY 03 -->
+
+                <article class="card medium-card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Essay 03
+                        </span>
+
+                        <span class="card-category">
+                            Human Connections
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+
+                        Why Being "Needed" Is a Compliment:
+                        Embracing Requests for Help with Grace
+
+                    </h3>
+
+                    <div class="card-meta">
+                        20 May 2025 · Medium
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://medium.com/@Muhammad_Irtaza/why-being-needed-is-a-compliment-embracing-requests-for-help-with-grace-2305524f42f0"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Read Essay <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ESSAY 02 -->
+
+                <article class="card medium-card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Essay 02
+                        </span>
+
+                        <span class="card-category">
+                            Emotional Resilience
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+
+                        A Simple Two-Step Framework to Overcome
+                        Worry and Cultivate Emotional Resilience
+
+                    </h3>
+
+                    <div class="card-meta">
+                        15 May 2025 · Medium
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://medium.com/@Muhammad_Irtaza"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View on Medium Profile <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ESSAY 01 -->
+
+                <article class="card medium-card">
+
+                    <div class="card-top">
+
+                        <span class="card-number">
+                            Essay 01
+                        </span>
+
+                        <span class="card-category">
+                            Sustainability
+                        </span>
+
+                    </div>
+
+                    <h3 class="card-title">
+
+                        Driving Change: The Environmental
+                        Impact of Electric Buses on
+                        Islamabad's Urban Landscape
+
+                    </h3>
+
+                    <div class="card-meta">
+                        12 May 2025 · Medium
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a class="read-btn"
+                           href="https://medium.com/@Muhammad_Irtaza"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View on Medium Profile <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             CLOSING STATEMENT
+        =============================== -->
+
+        <div class="closing-quote">
+
+            <div class="quote-symbol">“</div>
+
+            <p>
+
+                Engineering seeks to understand the world.
+                Writing seeks to understand what it means
+                to live within it.
+
+            </p>
+
         </div>
-      </div>
-      <a class="read-btn" href="https://medium.com/%40Muhammad_Irtaza/why-being-needed-is-a-compliment-embracing-requests-for-help-with-grace-2305524f42f0?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number medium">Essay 04</span>
-        <div class="card-title">They Say It Will Be Easy to Fall If You Wear Comfy Shoes</div>
-        <div class="card-meta">
-          <span>📅 15 July 2025</span>
-          <span>✍️ Medium</span>
+    </main>
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer id="connect">
+
+        <div class="footer-name">
+            Muhammad Irtaza
         </div>
-      </div>
-      <a class="read-btn" href="https://medium.com/%40Muhammad_Irtaza?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-    <div class="card">
-      <div class="card-info">
-        <span class="card-number medium">Essay 05</span>
-        <div class="card-title">The Ghosts We Become: When Friendships Fade into Silence</div>
-        <div class="card-meta">
-          <span>📅 1 April 2026</span>
-          <span>✍️ Medium</span>
+        <div class="footer-description">
+            Engineering · Writing · Leadership
         </div>
-      </div>
-      <a class="read-btn" href="https://medium.com/%40Muhammad_Irtaza/the-ghosts-we-become-when-friendships-fade-into-silence-eb41e3f0d162?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Read Article →</a>
-    </div>
 
-  </div>
+        <p class="footer-description">
 
-  <div class="footer">
-    Contributing Writer — The News International / The News Pakistan / Medium
-  </div>
+            Contributing Writer — The News International
+            / The News Pakistan / Medium
+
+        </p>
+
+        <div class="social-links">
+
+            <a href="https://www.linkedin.com/in/muhammadirtaza1/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                LinkedIn ↗
+
+            </a>
+
+            <a href="https://medium.com/@Muhammad_Irtaza"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Medium ↗
+
+            </a>
+
+            <a href="#home">
+
+                Back to Top ↑
+
+            </a>
+
+        </div>
+
+        <div class="copyright">
+
+            &copy; 2026 Muhammad Irtaza.
+            All rights reserved.
+
+        </div>
+
+    </footer>
 
 </body>
+
 </html>
